@@ -1,0 +1,335 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row align-items-start">
+
+    <!-- COLUNA ESQUERDA -->
+    <div class="col-lg-3 col-md-4 mb-4">
+
+        <!-- CARD FORMULÁRIO -->
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header bg-danger text-white">
+
+                Sistema Rotas GIS - Geographic Information System 
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    <!-- ORIGEM -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Cidade Origem
+                        </label>
+
+                        <div class="row g-2">
+
+                            <div class="col-9">
+
+                                <input
+                                    type="text"
+                                    name="origem"
+                                    class="form-control"
+                                    placeholder="Cidade origem"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="col-3">
+
+                                <select
+                                    name="uf_origem"
+                                    class="form-select"
+                                >
+
+                                    {% for estado in estados %}
+
+                                        <option
+                                            value="{{ estado }}"
+                                            {% if estado == "SP" %}selected{% endif %}
+                                        >
+                                            {{ estado }}
+                                        </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DESTINO -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Cidade Destino
+                        </label>
+
+                        <div class="row g-2">
+
+                            <div class="col-9">
+
+                                <input
+                                    type="text"
+                                    name="destino"
+                                    class="form-control"
+                                    placeholder="Cidade destino"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="col-3">
+
+                                <select
+                                    name="uf_destino"
+                                    class="form-select"
+                                >
+
+                                    {% for estado in estados %}
+
+                                        <option
+                                            value="{{ estado }}"
+                                            {% if estado == "SP" %}selected{% endif %}
+                                        >
+                                            {{ estado }}
+                                        </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- OFICIAL -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Oficial de Justiça
+                        </label>
+
+                        <input
+                            type="text"
+                            name="oficial"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- BOTÃO -->
+                    <button
+                        type="submit"
+                        class="btn btn-danger w-100"
+                    >
+
+                        <i class="bi bi-search"></i>
+
+                        Calcular Distância
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- RESULTADO -->
+        {% if distancia %}
+
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-secondary text-white">
+
+                Resultado das Informações
+
+            </div>
+
+            <div class="card-body">
+
+                <h2 class="fw-bold text-dark mb-4">
+
+                    {{ distancia }} KM
+
+                </h2>
+
+                <p>
+
+                    <strong>Oficial de Justiça:</strong><br>
+
+                    {{ oficial }}
+
+                </p>
+
+                <div class="row mb-4">
+
+                    <div class="col-6">
+
+                        <strong>Origem</strong><br>
+
+                        {{ origem }}/{{ uf_origem }}
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <strong>Destino</strong><br>
+
+                        {{ destino }}/{{ uf_destino }}
+
+                    </div>
+
+                </div>
+
+                <!-- FORM PDF -->
+                <form
+                    method="POST"
+                    action="{{ url_for('main.loading_pdf') }}"
+                    target="_blank"
+                >
+
+                    <input
+                        type="hidden"
+                        name="origem"
+                        value="{{ origem }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="destino"
+                        value="{{ destino }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="uf_origem"
+                        value="{{ uf_origem }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="uf_destino"
+                        value="{{ uf_destino }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="oficial"
+                        value="{{ oficial }}"
+                    >
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger w-100"
+                    >
+
+                        <i class="bi bi-file-earmark-pdf"></i>
+
+                        Gerar PDF
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <!-- LOGO / IMAGEM -->
+        <div class="card shadow-sm mt-4">
+
+            <div class="card-body text-center">
+
+                <a href="{{ url_for('main.index') }}">
+
+                    <img
+                        src="{{ url_for('static', filename='img/gis.png') }}"
+                        class="img-fluid"
+                        alt="GIS"
+                        style="
+                            max-height: 250px;
+                            cursor: pointer;
+                            transition: 0.3s;
+                        "
+                    >
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COLUNA DIREITA -->
+    <div class="col-lg-9 col-md-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-dark text-white">
+
+                <i class="bi bi-map"></i>
+
+                Mapa Geográfico - Distância Geodésica
+
+            </div>
+
+            {% if mapa_html %}
+
+                <div class="card-body p-0">
+
+                    {{ mapa_html|safe }}
+
+                </div>
+
+            {% else %}
+
+                <div
+                    class="card-body d-flex flex-column justify-content-center align-items-center text-center"
+                    style="height: 638px;"
+                >
+
+                    <i
+                        class="bi bi-geo-alt-fill text-secondary"
+                        style="font-size: 120px;"
+                    ></i>
+
+                    <h4 class="mt-4 text-secondary">
+
+                        Nenhum mapa carregado
+
+                    </h4>
+
+                    <p class="text-muted">
+
+                        Informe cidades válidas para visualizar a rota geográfica.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

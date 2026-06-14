@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <!-- Favicon -->
+    <link
+    rel="icon"
+    href="{{ url_for('static', filename='img/favicon.ico') }}"
+    >
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        .header {
+
+            background-color: #b00000;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .info {
+
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+
+        .info p {
+
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .distancia {
+
+            font-size: 30px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .mapa {
+
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .footer {
+
+            margin-top: 40px;
+            text-align: center;
+            color: gray;
+            font-size: 14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="header">
+
+        Sistema Rotas GIS - Geographic Information System 
+
+    </div>
+
+    <div class="info">
+
+        <p>
+            <strong>Oficial de Justiça:</strong>
+            {{ oficial }}
+        </p>
+
+        <p>
+            <strong>Origem:</strong>
+            {{ origem }}/{{ uf_origem }}
+        </p>
+
+        <p>
+            <strong>Destino:</strong>
+            {{ destino }}/{{ uf_destino }}
+        </p>
+
+        <p class="distancia">
+
+            {{ distancia }} KM
+
+        </p>
+
+    </div>
+
+    <div class="mapa">
+
+        <img
+            src="{{ mapa_imagem }}"
+            width="700"
+        >
+
+    </div>
+
+    <div class="footer">
+
+        Documento gerado pelo Sistema Rotas GIS - Geographic Information System 
+
+    </div>
+
+</body>
+
+</html>
